@@ -882,6 +882,151 @@ function init() {
 }
 
 init();
+</script> <!-- نافذة جولة الاستخدام السريعة (Onboarding Modal) -->
+<div id="onboardingModal" class="onboarding-overlay" style="display: none;">
+    <div class="onboarding-card">
+        <div class="onboarding-header">
+            <h2>🌙 أهلاً بك في تقويم مواقيت الصلاة</h2>
+            <p>دليلك السريع للاستفادة القصوى من التطبيق</p>
+        </div>
+        
+        <div class="onboarding-body">
+            <div class="onboarding-step">
+                <span class="step-icon">📍</span>
+                <div>
+                    <strong>1. حدد مدينتك:</strong>
+                    <p>اختر مدينتك من القائمة العلوية واضغط على [💾 حفظ] لتحديث المواقيت بدقة.</p>
+                </div>
+            </div>
+            
+            <div class="onboarding-step">
+                <span class="step-icon">⏰</span>
+                <div>
+                    <strong>2. الصلاة القادمة:</strong>
+                    <p>تابِع الوقت المتبقي للصلاة التالية مباشرةً عبر العداد التنازلي البارز.</p>
+                </div>
+            </div>
+
+            <div class="onboarding-step">
+                <span class="step-icon">🔊</span>
+                <div>
+                    <strong>3. تنبيهات الأذان:</strong>
+                    <p>يمكنك تفعيل الأذان الحقيقي بإدخال رابط ملف MP3 أو الاكتفاء بالتنبيه المدمج.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="onboarding-footer">
+            <button id="closeOnboardingBtn" class="onboarding-btn">فهمت، ابدأ الاستخدام</button>
+        </div>
+    </div>
+</div>
+
+<!-- تنسيقات الـ CSS الخاصة بالدليل -->
+<style>
+.onboarding-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    font-family: inherit;
+    direction: rtl;
+}
+
+.onboarding-card {
+    background: #ffffff;
+    width: 90%;
+    max-width: 450px;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+.onboarding-header h2 {
+    margin: 0 0 8px 0;
+    color: #1b4332;
+    font-size: 1.3rem;
+}
+
+.onboarding-header p {
+    color: #666;
+    margin: 0 0 20px 0;
+    font-size: 0.9rem;
+}
+
+.onboarding-step {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 15px;
+    align-items: flex-start;
+}
+
+.step-icon {
+    font-size: 1.5rem;
+    background: #f0f7f4;
+    padding: 8px;
+    border-radius: 10px;
+}
+
+.onboarding-step strong {
+    color: #2d6a4f;
+    font-size: 0.95rem;
+}
+
+.onboarding-step p {
+    margin: 3px 0 0 0;
+    color: #555;
+    font-size: 0.85rem;
+}
+
+.onboarding-footer {
+    margin-top: 25px;
+    text-align: center;
+}
+
+.onboarding-btn {
+    background: #2d6a4f;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    font-size: 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 100%;
+    transition: background 0.2s;
+}
+
+.onboarding-btn:hover {
+    background: #1b4332;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
+
+<!-- كود الـ JavaScript للتحكم في ظهور النافذة لمرة واحدة -->
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const hasSeenOnboarding = localStorage.getItem("hasSeenOnboarding");
+    
+    if (!hasSeenOnboarding) {
+        document.getElementById("onboardingModal").style.display = "flex";
+    }
+
+    document.getElementById("closeOnboardingBtn").addEventListener("click", function() {
+        document.getElementById("onboardingModal").style.display = "none";
+        localStorage.setItem("hasSeenOnboarding", "true");
+    });
+});
 </script>
 </body>
 </html>
